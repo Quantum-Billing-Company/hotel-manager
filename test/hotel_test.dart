@@ -312,6 +312,9 @@ void main() {
       await Db.saveLaundry(o);
       await Db.setLaundryStatus(o.id!, 'delivered');
       expect((await Db.laundryOrder(o.id!))!.status, 'delivered');
+      final listed = (await Db.laundryOrders()).firstWhere((x) => x.id == o.id);
+      expect(listed.total, 16, reason: 'the list shows the total without reading the items');
+      expect(listed.pieces, 1);
       final s = Shift(openingCash: 500);
       await Db.saveShift(s);
       expect((await Db.openShift())!.openingCash, 500);

@@ -13,10 +13,12 @@ import 'package:hotel_manager/hotel.dart';
 import 'package:hotel_manager/main.dart';
 import 'package:hotel_manager/models.dart';
 import 'package:hotel_manager/samples.dart';
+import 'package:hotel_manager/screens/appointments.dart';
 import 'package:hotel_manager/screens/housekeeping.dart';
 import 'package:hotel_manager/screens/laundry.dart';
 import 'package:hotel_manager/screens/reservations.dart';
 import 'package:hotel_manager/screens/rooms.dart';
+import 'package:hotel_manager/screens/reports.dart';
 import 'package:hotel_manager/screens/sell.dart';
 import 'package:hotel_manager/screens/tape_chart.dart';
 import 'package:hotel_manager/update_check.dart';
@@ -187,14 +189,6 @@ void main() {
       await settle();
     }
 
-    Future<bool> open(String label) async {
-      final f = find.text(label);
-      if (f.evaluate().isEmpty) return false;
-      await t.tap(f.last);
-      await settle();
-      return true;
-    }
-
     await shot('home');
     await push(const ReservationsScreen(tab: 1));
     await shot('front_desk');
@@ -220,12 +214,11 @@ void main() {
     await push(const SellScreen(kind: 'food'));
     await shot('room_service');
     await home();
-    for (final (k, name) in [
-      ('appointments', 'sessions'),
-      ('reports', 'reports'),
-    ]) {
-      if (await open(tr(k))) await shot(name);
-      await home();
-    }
+    await push(const AppointmentsScreen());
+    await shot('sessions');
+    await home();
+    await push(const ReportsScreen());
+    await shot('reports');
+    await home();
   });
 }

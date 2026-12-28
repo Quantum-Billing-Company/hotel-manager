@@ -903,6 +903,9 @@ class LaundryOrder {
   int? staffId;
   List<LaundryItem> items;
 
+  /// The order's total and pieces from a list query, which reads no items.
+  final double listedTotal, listedPieces;
+
   LaundryOrder({
     this.id,
     DateTime? date,
@@ -917,13 +920,15 @@ class LaundryOrder {
     this.note,
     this.staffId,
     List<LaundryItem>? items,
+    this.listedTotal = 0,
+    this.listedPieces = 0,
   })  : date = date ?? DateTime.now(),
         items = items ?? [];
 
   static const statuses = ['received', 'washing', 'ready', 'delivered'];
 
-  double get pieces => items.fold(0.0, (a, i) => a + i.qty);
-  double get total => items.fold(0.0, (a, i) => a + i.total);
+  double get pieces => items.isEmpty ? listedPieces : items.fold(0.0, (a, i) => a + i.qty);
+  double get total => items.isEmpty ? listedTotal : items.fold(0.0, (a, i) => a + i.total);
   bool get open => status != 'delivered';
   String get ticket => ticketOf(id);
 
@@ -941,6 +946,8 @@ class LaundryOrder {
         note: m['note'] as String?,
         staffId: m['staff_id'] as int?,
         items: items,
+        listedTotal: _d(m['amount']),
+        listedPieces: _d(m['qty']),
       );
 
   Map<String, Object?> toMap() => {

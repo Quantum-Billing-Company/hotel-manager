@@ -996,7 +996,9 @@ class Db {
   }
 
   // ---------- guest laundry ----------
-  static const _laundrySelect = 'SELECT l.*, r.number AS room_no, p.name AS guest FROM laundry_orders l '
+  static const _laundrySelect = 'SELECT l.*, r.number AS room_no, p.name AS guest, '
+      '(SELECT SUM(qty*price) FROM laundry_items i WHERE i.order_id=l.id) AS amount, '
+      '(SELECT SUM(qty) FROM laundry_items i WHERE i.order_id=l.id) AS qty FROM laundry_orders l '
       'LEFT JOIN rooms r ON r.id=l.room_id LEFT JOIN reservations x ON x.id=l.res_id '
       'LEFT JOIN parties p ON p.id=x.party_id ';
 
