@@ -1,0 +1,57 @@
+Quantum Hotel is free hotel management software for hotels, furnished apartments and guest houses. It works fully offline: reservations, rooms, guests and the price list stay in a database on your phone, tablet or PC, and one hotel PC can serve all your devices on the Wi-Fi. Arabic and English, for the screens and for every printout.
+
+RESERVATIONS AND FRONT DESK
+• Arrivals, guests in house, departures and upcoming stays on one screen
+• Book by room type or by room, with adults, children, meals and the booking source
+• Deposits, a promo code, a corporate rate or an agreed rate on each stay
+• Night audit: no-shows, late check-outs and stayover cleaning in one place
+
+ROOM CHART AND AVAILABILITY
+• Every room by day, with each stay coloured by its status
+• Free rooms by type for any dates; tap an empty night to book it
+• Clashes and full room types are caught before you save
+
+RATES AND DISCOUNTS
+• Night and weekend rates for each room type, and hourly day use
+• Seasons for holidays and events, with a minimum stay
+• Extra adult and child charges, weekly and monthly discounts, promo codes
+
+CHECK-IN AND CHECK-OUT
+• Guest ID and nationality, a printed registration card with your terms
+• One invoice at check-out with the room nights, food, minibar, laundry and services, less the deposit
+• Move a guest to another room in one step
+
+KEY CARDS AND DOOR LOCKS
+• Issue a key card or a door code at check-in; it stops working at check-out
+• Works with cards by hand, door codes, TTLock smart locks, or a card encoder through a bridge program
+• Print a key sleeve with the room, the Wi-Fi and the door code
+
+HOUSEKEEPING
+• Rooms clean, dirty, being cleaned, inspected or out of order
+• A cleaning task at every departure, stayover cleaning in one tap, tasks by housekeeper
+
+LAUNDRY, RESTAURANT AND SERVICES
+• Guest laundry by piece: wash, dry clean or press, with express service
+• Restaurant, coffee shop and minibar sales to visitors or charged to the room
+• Spa, gym, pool, meeting rooms, airport transfers and tours by time and staff member
+
+BOOKING SITES
+• Bring in bookings from Booking.com, Airbnb, Gathern, Agoda and Expedia calendars
+• Share each room's calendar so the sites close the nights you sell
+• Channex support for rates and availability on many sites at once
+
+SEVERAL DEVICES
+• Turn on the server on the Windows PC
+• Reception, housekeeping tablets and the restaurant connect by scanning a code
+
+SAUDI ARABIA (ZATCA)
+• Tax invoices with the QR code
+• Phase 2 (Fatoora): sign and report each invoice, and a credit note when one is voided
+
+REPORTS
+• Occupancy, ADR and RevPAR, bookings by source, revenue by department, housekeeping, laundry, staff, guests, sales, tax, expenses and stock, with PDF export
+
+ALSO
+• WhatsApp booking confirmations, welcome messages with the door code, and thank-you messages
+• Cashier shifts, purchases, expenses and suppliers
+• Backup and restore of the whole database to one file
