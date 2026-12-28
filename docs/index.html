@@ -403,7 +403,7 @@ lb.addEventListener('touchend', e => {
 });
 
 
-const AVAIL = [];
+const AVAIL = ["ar-front_desk", "ar-home", "ar-housekeeping", "ar-laundry", "ar-new_reservation", "ar-reports", "ar-room_chart", "ar-room_service", "ar-rooms", "ar-sessions", "ar-stay", "en-front_desk", "en-home", "en-housekeeping", "en-laundry", "en-new_reservation", "en-reports", "en-room_chart", "en-room_service", "en-rooms", "en-sessions", "en-stay"];
 {
   const q = new URLSearchParams(location.search).get('lang');
   let saved = null; try { saved = localStorage.getItem('qlm_lang'); } catch (e) {}
