@@ -133,8 +133,9 @@ class TTLockSystem implements LockSystem {
   /// TTLock wants the password as its MD5, lower case.
   static String md5Of(String password) => md5.convert(utf8.encode(password)).toString();
 
-  Future<Map<String, dynamic>> _post(String path, Map<String, String> body) async {
-    final res = await _client.post(Uri.https(host, path), body: body).timeout(const Duration(seconds: 20));
+  Future<Map<String, dynamic>> _post(String path, Map<String, String> body, {bool get = false}) async {
+    final res = await (get ? _client.get(Uri.https(host, path, body)) : _client.post(Uri.https(host, path), body: body))
+        .timeout(const Duration(seconds: 20));
     final m = jsonDecode(res.body) as Map<String, dynamic>;
     final err = m['errcode'];
     if (res.statusCode != 200 || (err != null && err != 0)) {
@@ -219,7 +220,7 @@ class TTLockSystem implements LockSystem {
   Future<String?> test() async {
     try {
       final token = await _accessToken();
-      await _post('/v3/lock/list', {..._base(token), 'pageNo': '1', 'pageSize': '1'});
+      await _post('/v3/lock/list', {..._base(token), 'pageNo': '1', 'pageSize': '1'}, get: true);
       return null;
     } catch (e) {
       return '$e';
